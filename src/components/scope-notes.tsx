@@ -36,7 +36,7 @@ export function CountryNoteBlock({ country }: { country: string }) {
   }
   return (
     <div className="note">
-      <p className="font-semibold">{name}: {note.state.toLowerCase()}</p>
+      <p className="font-semibold">{name}: {note.state.charAt(0).toLowerCase() + note.state.slice(1)}</p>
       <p>{note.note}</p>
       <p className="hint mt-1">
         Checked {formatDate(NOTES_CHECKED_ON)}, secondary source, not checked against the national law. From{" "}

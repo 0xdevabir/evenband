@@ -15,6 +15,12 @@ export function Brand({ href = "/" }: { href?: string }) {
 export function TopBar({ user }: { user: User | null }) {
   return (
     <header className="no-print border-b border-rule bg-surface">
+      {user?.isDemo && (
+        <p className="bg-ink px-4 py-1.5 text-center text-white">
+          Sample data: 180 fictional workers, deleted after 24 hours.{" "}
+          <Link href="/signup" className="text-white">Create an account</Link>
+        </p>
+      )}
       <div className="mx-auto flex min-h-15 max-w-[82rem] flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 py-2 sm:px-6">
         <Brand href={user ? "/companies" : "/"} />
         {user ? (

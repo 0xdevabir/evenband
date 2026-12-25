@@ -121,7 +121,7 @@ One feature = one commit and push, with its tests. Typecheck, lint and tests pas
 - [x] **F3 Flags, dates, scope, scoring, privacy.** The other engine modules except `simulate` and `breakdown`. *Done when:* the boundary, date, job score and headcount (99, 100, 149, 150, 249, 250) tables pass, and `privacy` tests cover all three `smallGroupRule` values.
 - [x] **F4 Accounts and companies.** Sign up, in, out, attempt limit, companies, ownership guard, reset script. *Done when:* tests show user B gets 404 for user A's company, and the limit works.
 - [x] **F5 Import.** Browser parsing, delimiter and number detection, mapping, blocked personal columns, codes and key file, validation, error CSV, confirm, server recheck. *Done when:* S5 cases pass; a test proves the request body holds only mapped fields; 5,000 rows import in under 5 seconds locally.
-- [ ] **F6 Sample data and demo.** Generator, committed CSV, demo workspace, 24-hour expiry. *Done when:* the PRD section 5 properties test passes and an expired demo is purged.
+- [x] **F6 Sample data and demo.** Generator, committed CSV, demo workspace, 24-hour expiry. *Done when:* the PRD section 5 properties test passes and an expired demo is purged.
 - [ ] **F7 Job grouping.** Scoring screen with level descriptions, weights, band preview, "near the line", overrides, file categories. *Done when:* changing a level updates bands and measure (g); no pay is shown here.
 - [ ] **F8 Measures screen.** Seven measures, formula panels with real numbers, quartile bars, not-calculable states, excluded workers. *Done when:* Fixture A imported through the interface shows the PRD numbers.
 - [ ] **F9 Flag board.** Band strips, table view, statuses, Watch notes, single-sex and small-group notices. *Done when:* picture, table and engine agree for 5%, 4.9995% and -5%.
@@ -153,3 +153,4 @@ Made while building. Newest last.
 - **Men's colour** is `#0B5E8A`, not `#1C5F78`. The planned value failed the chart palette check for chroma (it reads as grey). The new one passes it.
 - **`workers.hours_h` is not stored.** The table keeps the inputs (`weekly_hours_h`, `hours_given_h`, `unpaid_h`, `overtime_h`) and works out `H` on every read, so a settings change can never leave an old value behind.
 - **TypeScript 6 and ESLint 9.** `eslint-config-next` 16.5.3 requires TypeScript below 6.1, and `eslint-plugin-react` does not support ESLint 10.
+- **Referrer policy is `same-origin`, not `no-referrer`.** With `no-referrer` a browser sends `Origin: null` on a normal form post, and the origin check then refuses the "Open the sample company" button. Other sites still receive nothing.

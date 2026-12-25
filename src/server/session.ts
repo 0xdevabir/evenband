@@ -4,6 +4,7 @@ import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { createSession, endSession, userForToken, type User } from "./auth";
 import { appOrigin } from "./env";
+import { purgeIfDue } from "./retention";
 
 const COOKIE = "evenband_session";
 
@@ -33,7 +34,9 @@ export async function stopSession() {
 
 export const currentUser = cache(async (): Promise<User | null> => {
   const token = (await cookies()).get(COOKIE)?.value;
-  return token ? userForToken(token) : null;
+  if (!token) return null;
+  purgeIfDue();
+  return userForToken(token);
 });
 
 export async function requireUser(): Promise<User> {

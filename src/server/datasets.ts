@@ -31,7 +31,7 @@ export function importDataset(company: Company, userId: string, payload: ImportP
         categoryNote: check.categorySource === "file" ? payload.categoryNote || null : null,
         isSample,
         rowsTotal: check.workers.length,
-        deleteRowsAfter: addDays(localToday(), company.settings.retentionDays),
+        deleteRowsAfter: addDays(localToday(), isSample ? 1 : company.settings.retentionDays),
       })
       .returning()
       .get();
