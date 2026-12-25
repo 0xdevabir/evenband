@@ -30,7 +30,7 @@ export default async function Dashboard({ params }: PageProps<"/c/[companyId]">)
               <tbody>
                 {datasets.map((d) => (
                   <tr key={d.id}>
-                    <td className="font-semibold">{d.label}</td>
+                    <td className="font-semibold"><Link href={`/c/${company.id}/d/${d.id}/measures`}>{d.label}</Link></td>
                     <td>{formatDate(d.periodStart)} to {formatDate(d.periodEnd)}</td>
                     <td className="r">{d.rowsTotal}</td>
                     <td>{formatDate(d.deleteRowsAfter)}</td>

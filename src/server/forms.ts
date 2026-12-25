@@ -6,5 +6,5 @@ export type FormState = { error?: string; ok?: string; fields?: Record<string, s
 export function invalid(error: z.ZodError): FormState {
   const fields: Record<string, string> = {};
   for (const issue of error.issues) fields[issue.path.join(".")] ??= issue.message;
-  return { error: "Check the fields marked below.", fields };
+  return { error: "Check the marked fields.", fields };
 }

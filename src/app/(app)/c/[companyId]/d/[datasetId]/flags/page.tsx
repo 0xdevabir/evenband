@@ -58,7 +58,7 @@ export default async function FlagsPage({ params }: PageProps<"/c/[companyId]/d/
           return (
             <section key={m.key} className="border-b border-rule py-6">
               <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                <h2>{label}</h2>
+                <h2><Link href={`/c/${company.id}/d/${dataset.id}/flags/${encodeURIComponent(m.key)}`}>{label}</Link></h2>
                 <p>
                   {standing ? (
                     <><strong className="text-flag">Flagged</strong>. {STATUS_TEXT[standing.status]}{standing.repsDisagree && ", representatives did not agree"}</>
