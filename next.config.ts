@@ -4,6 +4,9 @@ const config: NextConfig = {
   serverExternalPackages: ["better-sqlite3"],
   poweredByHeader: false,
   reactStrictMode: true,
+  // Stops `next dev` writing an AGENTS.md into the project.
+  agentRules: false,
+  experimental: { agentUpgrade: false },
   turbopack: { root: import.meta.dirname },
   // Migrations and the sample file are read from disk at run time.
   outputFileTracingIncludes: { "/*": ["./src/db/migrations/**/*", "./public/sample/*"] },
