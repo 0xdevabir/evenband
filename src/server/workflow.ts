@@ -32,5 +32,12 @@ export function workflowSteps(company: Company, dataset: Dataset | null): Step[]
       done: Boolean(dataset) && unscored === 0,
       href: page("jobs"),
     },
+    {
+      key: "measures",
+      label: "Measures",
+      state: !dataset ? "Needs a file" : unscored ? "Six of seven ready" : "All seven ready",
+      done: Boolean(dataset) && unscored === 0,
+      href: page("measures"),
+    },
   ];
 }

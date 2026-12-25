@@ -106,3 +106,6 @@ export function fileCategories(datasetId: string): { key: string; titles: string
 /** Jobs that still have no band. Always 0 when the categories came with the file. */
 export const unscoredJobs = (company: Company, dataset: Dataset) =>
   dataset.categorySource === "file" ? 0 : datasetJobs(dataset.id).filter((j) => jobBand(j, company.settings).band === null).length;
+
+/** "Band 3" for scored jobs, or the category name from the file. */
+export const categoryLabel = (dataset: Pick<Dataset, "categorySource">, key: string) => (dataset.categorySource === "file" ? key : `Band ${key}`);

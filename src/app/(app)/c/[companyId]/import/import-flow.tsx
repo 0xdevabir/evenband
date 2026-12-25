@@ -206,12 +206,12 @@ function MapAndCheck({
         headers: { "content-type": "application/json" },
         body: JSON.stringify(checked.payload),
       });
-      const body = (await response.json()) as { datasetId?: string; error?: string };
+      const body = (await response.json()) as { datasetId?: string; categorySource?: string; error?: string };
       if (!response.ok || !body.datasetId) {
         setProblem(body.error ?? "The import did not work. Try again.");
         return setSending(false);
       }
-      router.push(`/c/${companyId}/d/${body.datasetId}/jobs`);
+      router.push(`/c/${companyId}/d/${body.datasetId}/${body.categorySource === "file" ? "measures" : "jobs"}`);
     } catch {
       setProblem("The server could not be reached. Nothing was saved. Try again.");
       setSending(false);

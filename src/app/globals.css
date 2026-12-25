@@ -104,3 +104,12 @@
   html { background: #fff; }
   .no-print { display: none !important; }
 }
+
+@layer utilities {
+  /* Hollow with stripes, so men and women differ without colour, also in print. */
+  .men-fill {
+    border: 2px solid var(--color-men);
+    background: repeating-linear-gradient(135deg, var(--color-men) 0 1.5px, var(--color-surface) 1.5px 6px);
+    print-color-adjust: exact;
+  }
+}
