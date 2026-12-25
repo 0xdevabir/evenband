@@ -116,7 +116,7 @@ The name is the idea: an even band. Around the men's average in each category th
 
 One feature = one commit and push, with its tests. Typecheck, lint and tests pass before each.
 
-- [ ] **F1 Base app.** Next.js, Tailwind tokens, fonts, layout, database with automatic migrations, Vitest, security headers, `/api/health`, README, `.env.example`, `pnpm-workspace.yaml`. *Done when:* a clean clone runs with `pnpm install && pnpm dev` on 3101 and `git status` stays clean.
+- [x] **F1 Base app.** Next.js, Tailwind tokens, fonts, layout, database with automatic migrations, Vitest, security headers, `/api/health`, README, `.env.example`, `pnpm-workspace.yaml`. *Done when:* a clean clone runs with `pnpm install && pnpm dev` on 3101 and `git status` stays clean.
 - [ ] **F2 Measures engine.** `money`, `hours`, `stats`, `quartiles`, `measures`, `settings`. *Done when:* every table in PRD 2.7 is a passing test, including both alternatives of each setting, single-sex, zero male reference, under 4 workers, `X` workers, shuffled rows, and the wrong-method guard.
 - [ ] **F3 Flags, dates, scope, scoring, privacy.** The other engine modules except `simulate` and `breakdown`. *Done when:* the boundary, date, job score and headcount (99, 100, 149, 150, 249, 250) tables pass, and `privacy` tests cover all three `smallGroupRule` values.
 - [ ] **F4 Accounts and companies.** Sign up, in, out, attempt limit, companies, ownership guard, reset script. *Done when:* tests show user B gets 404 for user A's company, and the limit works.
@@ -145,3 +145,11 @@ If time runs short, cut in this order: scenario comparison, individual raise mod
 7. **Exports carry the not-legal-advice sentence and, for demos, "Sample data".** CSV exports carry both as a final row.
 8. **Keep law in `src/rules/`** with article and source next to each value. No thresholds typed into components.
 9. **README** covers: what it is, the not-legal-advice sentence, setup, env vars, password reset, backup and disk encryption advice, tests, formula summary, known unconfirmed rules (PRD 2.14).
+
+## 8. Changes from plan
+
+Made while building. Newest last.
+
+- **Men's colour** is `#0B5E8A`, not `#1C5F78`. The planned value failed the chart palette check for chroma (it reads as grey). The new one passes it.
+- **`workers.hours_h` is not stored.** The table keeps the inputs (`weekly_hours_h`, `hours_given_h`, `unpaid_h`, `overtime_h`) and works out `H` on every read, so a settings change can never leave an old value behind.
+- **TypeScript 6 and ESLint 9.** `eslint-config-next` 16.5.3 requires TypeScript below 6.1, and `eslint-plugin-react` does not support ESLint 10.

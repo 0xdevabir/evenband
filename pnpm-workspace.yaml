@@ -1,0 +1,6 @@
+# pnpm 11 refuses to install until every package with a build script is ruled on.
+allowBuilds:
+  better-sqlite3: true
+  esbuild: true
+  sharp: false
+  unrs-resolver: true
