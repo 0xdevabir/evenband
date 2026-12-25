@@ -54,6 +54,7 @@ export default async function LetterPage({ params }: PageProps<"/c/[companyId]/r
                 <p>
                   In {categoryLabel(letter.dataset, letter.categoryKey!)} fewer than {company.settings.minGroupSize} women or men work, so an average could show what one person earns.
                 </p>
+                <p><Link className="btn btn-main" href={`/c/${company.id}/settings#small-groups`}>Choose the rule</Link></p>
               </>
             )}
             {letter.state === "no_category" && (

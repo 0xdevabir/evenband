@@ -1,9 +1,12 @@
-import { formatDate } from "../components/format.ts";
+import { formatDate, plural } from "../components/format.ts";
+import { againstDirective } from "./limits.ts";
 import type { Settings } from "./settings.ts";
 
-export type SettingStatus = "directive" | "national" | "unconfirmed" | "product";
+export type SettingStatus = "directive" | "looser" | "stricter" | "national" | "unconfirmed" | "product";
 export const STATUS_LABEL: Record<SettingStatus, string> = {
   directive: "Directive value",
+  looser: "Looser than the Directive",
+  stricter: "Stricter than the Directive",
   national: "Depends on national law",
   unconfirmed: "Not confirmed: EvenBand's default reading",
   product: "EvenBand choice",
@@ -50,11 +53,11 @@ export function describeSettings(s: Settings): SettingLine[] {
       value: s.firstReportDate ? `First report by ${formatDate(s.firstReportDate)}, then every ${s.frequencyYears === 1 ? "year" : `${s.frequencyYears} years`}` : "No reporting duty set",
       status: "national",
     },
-    { key: "flagThresholdBps", label: "Flag a category at", value: `${percentFromBps(s.flagThresholdBps)} or more`, status: "directive" },
+    { key: "flagThresholdBps", label: "Flag a category at", value: `${percentFromBps(s.flagThresholdBps)} or more`, status: againstDirective(s, "flagThresholdBps") },
     { key: "flagBasis", label: "Pay tested against the flag", value: FLAG_BASIS[s.flagBasis], status: "unconfirmed" },
     { key: "flagDirection", label: "Direction of the flag", value: FLAG_DIRECTION[s.flagDirection], status: "unconfirmed" },
-    { key: "remedyMonths", label: "Time to remedy after the report", value: `${s.remedyMonths} months`, status: "directive" },
-    { key: "infoReply", label: "Time to answer a worker's request", value: `${s.infoReply.value} ${s.infoReply.unit}`, status: "directive" },
+    { key: "remedyMonths", label: "Time to remedy after the report", value: plural(s.remedyMonths, "month"), status: againstDirective(s, "remedyMonths") },
+    { key: "infoReply", label: "Time to answer a worker's request", value: plural(s.infoReply.value, s.infoReply.unit === "months" ? "month" : "day"), status: againstDirective(s, "infoReply") },
     { key: "headlinePay", label: "Headline figure for (a) to (d)", value: HEADLINE_PAY[s.headlinePay], status: "unconfirmed" },
     { key: "hoursBasis", label: "Hours used for hourly pay", value: HOURS_BASIS[s.hoursBasis], status: "unconfirmed" },
     { key: "variableBase", label: "Who counts in variable pay", value: VARIABLE_BASE[s.variableBase], status: "unconfirmed" },

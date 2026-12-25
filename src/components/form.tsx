@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, startTransition, useActionState, useContext, useId, type ComponentProps, type ReactNode } from "react";
+import { createContext, startTransition, useActionState, useContext, useEffect, useId, useRef, type ComponentProps, type ReactNode } from "react";
 import type { FormState } from "@/server/forms";
 
 type Action = (state: FormState, data: FormData) => Promise<FormState>;
@@ -15,10 +15,15 @@ export function ActionForm({
   ...rest
 }: { action: Action; children: ReactNode; confirmText?: string } & Omit<ComponentProps<"form">, "action" | "onSubmit">) {
   const [state, dispatch, pending] = useActionState(action, null);
+  const form = useRef<HTMLFormElement>(null);
+  useEffect(() => {
+    if (state?.fields) form.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+  }, [state]);
   return (
     <Context value={{ state, pending }}>
       <form
         {...rest}
+        ref={form}
         action={dispatch}
         onSubmit={(event) => {
           // React clears a form after its action runs. Dispatching by hand keeps the values.

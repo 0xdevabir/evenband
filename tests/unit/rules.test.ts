@@ -3,6 +3,7 @@ import { addDays, addMonths, daysInclusive, isIsoDate } from "@/engine/dates";
 import { disclosure, isSmallGroup, otherGenderCount } from "@/engine/privacy";
 import { reportingScope } from "@/engine/scope";
 import { bandFor, bandRange, jobPoints, nearLine } from "@/engine/scoring";
+import { describeSettings } from "@/rules/describe";
 import { defaultSettings, settingsSchema } from "@/rules/settings";
 
 test("plus N months keeps the day, or takes the last day of the month (PRD 2.9)", () => {
@@ -100,4 +101,15 @@ test("settings defaults match PRD 2.12, and bad values are refused", () => {
     { periodStart: "2026-12-31", periodEnd: "2026-01-01" },
   ];
   for (const input of bad) expect(settingsSchema.safeParse(input).success).toBe(false);
+});
+
+test("a changed value is no longer labelled as the Directive's own", () => {
+  const status = (over: object, key: string) => describeSettings(settingsSchema.parse(over)).find((l) => l.key === key)!.status;
+  expect(status({}, "flagThresholdBps")).toBe("directive");
+  expect(status({ flagThresholdBps: 800 }, "flagThresholdBps")).toBe("looser");
+  expect(status({ flagThresholdBps: 400 }, "flagThresholdBps")).toBe("stricter");
+  expect(status({ remedyMonths: 7 }, "remedyMonths")).toBe("looser");
+  expect(status({}, "infoReply")).toBe("directive");
+  expect(status({ infoReply: { value: 30, unit: "days" } }, "infoReply")).toBe("stricter");
+  expect(status({ infoReply: { value: 60, unit: "days" } }, "infoReply")).toBe("looser");
 });

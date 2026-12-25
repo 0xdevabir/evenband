@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { formatDate, plural } from "@/components/format";
 import { QuartileBars, SexMark } from "@/components/quartile-bars";
 import { SettingsUsed } from "@/components/settings-used";
+import { RowsDeleted } from "@/components/rows-deleted";
 import { CompanyShell } from "@/components/shell";
 import { otherGenderCount } from "@/engine/privacy";
 import { quartileSizes } from "@/engine/quartiles";
@@ -20,6 +21,7 @@ const USED_HERE = ["periodStart", "flagThresholdBps", "headlinePay", "hoursBasis
 export default async function MeasuresPage({ params }: PageProps<"/c/[companyId]/d/[datasetId]/measures">) {
   const { companyId, datasetId } = await params;
   const { company, dataset } = await requireDataset(companyId, datasetId);
+  if (dataset.rowsDeletedAt) return <RowsDeleted company={company} dataset={dataset} current="measures" title="Measures" />;
   const { settings } = company;
   const { measures: m, excluded, categories } = datasetAnalysis(company, dataset);
   const waiting = unscoredJobs(company, dataset);

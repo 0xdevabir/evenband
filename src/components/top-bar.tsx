@@ -26,6 +26,7 @@ export function TopBar({ user }: { user: User | null }) {
         {user ? (
           <nav aria-label="Account" className="flex items-center gap-5">
             <Link href="/companies">Companies</Link>
+            {!user.isDemo && <Link href="/account">Account</Link>}
             <form action={signOutAction}>
               <button className="link-btn">{user.isDemo ? "Leave sample" : "Sign out"}</button>
             </form>

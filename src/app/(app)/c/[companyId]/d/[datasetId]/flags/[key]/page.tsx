@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BandStrip, StripLegend } from "@/components/band-strip";
 import { formatDate, plural } from "@/components/format";
+import { RowsDeleted } from "@/components/rows-deleted";
 import { CompanyShell } from "@/components/shell";
 import { breakdown, type Breakdown, type BreakdownBy } from "@/engine/breakdown";
 import { localToday } from "@/engine/dates";
@@ -43,6 +44,7 @@ const POINT_SOURCE: Record<string, string> = {
 export default async function CategoryPage({ params }: PageProps<"/c/[companyId]/d/[datasetId]/flags/[key]">) {
   const { companyId, datasetId, key: rawKey } = await params;
   const { company, dataset } = await requireDataset(companyId, datasetId);
+  if (dataset.rowsDeletedAt) return <RowsDeleted company={company} dataset={dataset} current="flags" title="Categories to check" />;
   const { settings } = company;
   const key = decodeURIComponent(rawKey);
   const row = unscoredJobs(company, dataset) === 0 ? flagRows(company, dataset).find((r) => r.measure.key === key) : undefined;

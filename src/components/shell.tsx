@@ -19,6 +19,7 @@ export function CompanyShell({
   const links = [
     { key: "overview", label: "Overview", href: root },
     { key: "requests", label: "Information requests", href: `${root}/requests` },
+    { key: "settings", label: "Settings", href: `${root}/settings` },
   ] as const;
   return (
     <div className="mx-auto w-full max-w-[82rem] px-4 sm:px-6 print:px-0 lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-12">

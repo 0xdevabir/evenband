@@ -3,9 +3,11 @@ import Link from "next/link";
 import { formatDate, plural } from "@/components/format";
 import { CountryNoteBlock, ReportingLine } from "@/components/scope-notes";
 import { CompanyShell } from "@/components/shell";
+import { SavedReports } from "@/components/saved-reports";
 import { countryName } from "@/rules/countries";
 import { listDatasets } from "@/server/companies";
 import { requireCompany } from "@/server/guard";
+import { listSnapshots } from "@/server/reports";
 import { openRequests } from "@/server/requests";
 
 export const metadata: Metadata = { title: "Overview" };
@@ -32,16 +34,20 @@ export default async function Dashboard({ params }: PageProps<"/c/[companyId]">)
               <tbody>
                 {datasets.map((d) => (
                   <tr key={d.id}>
-                    <td className="font-semibold"><Link href={`/c/${company.id}/d/${d.id}/measures`}>{d.label}</Link></td>
+                    <td className="font-semibold"><Link href={`/c/${company.id}/d/${d.id}/${d.rowsDeletedAt ? "report" : "measures"}`}>{d.label}</Link></td>
                     <td>{formatDate(d.periodStart)} to {formatDate(d.periodEnd)}</td>
                     <td className="r">{d.rowsTotal}</td>
-                    <td>{formatDate(d.deleteRowsAfter)}</td>
+                    <td>{d.rowsDeletedAt ? `${formatDate(d.rowsDeletedAt)}, done` : formatDate(d.deleteRowsAfter)}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
         )}
+      </section>
+      <section className="mt-10">
+        <h2>Saved reports</h2>
+        <SavedReports companyId={company.id} remedyMonths={company.settings.remedyMonths} snapshots={listSnapshots(company.id)} />
       </section>
       <section className="measure mt-10">
         <h2>Information requests</h2>

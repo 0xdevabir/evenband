@@ -65,7 +65,7 @@ export default async function ReportPage({ params }: PageProps<"/c/[companyId]/d
                 <li>
                   <p>
                     The version for workers will be blocked because of {blocked.map((r) => categoryLabel(dataset, r.measure.key)).join(", ")}, where fewer than{" "}
-                    {company.settings.minGroupSize} women or men work. {RULE_NOT_CHOSEN_TEXT}
+                    {company.settings.minGroupSize} women or men work. {RULE_NOT_CHOSEN_TEXT} <Link href={`/c/${company.id}/settings#small-groups`}>Choose the rule</Link>
                   </p>
                 </li>
               )}

@@ -6,6 +6,7 @@ import { reportingScope } from "@/engine/scope";
 import { COUNTRIES } from "@/rules/countries";
 import { defaultSettings, settingsSchema, type Settings } from "@/rules/settings";
 import { audit } from "./audit";
+import { deleteWorkerRows, rowsExpired } from "./retention";
 
 const { companies, datasets } = schema;
 
@@ -26,17 +27,24 @@ export function ownedCompany(userId: string, companyId: string): Company | null 
   return row ? parse(row) : null;
 }
 
+/** Rows past their date are deleted here too, so they are never shown between two hourly clean-ups. */
+function withoutExpiredRows(dataset: Dataset): Dataset {
+  if (!rowsExpired(dataset)) return dataset;
+  const now = new Date();
+  deleteWorkerRows(dataset, null, now);
+  return { ...dataset, rowsDeletedAt: now.toISOString() };
+}
+
 export function ownedDataset(company: Company, datasetId: string): Dataset | null {
-  return (
-    getDb().select().from(datasets).where(and(eq(datasets.id, datasetId), eq(datasets.companyId, company.id))).get() ?? null
-  );
+  const row = getDb().select().from(datasets).where(and(eq(datasets.id, datasetId), eq(datasets.companyId, company.id))).get();
+  return row ? withoutExpiredRows(row) : null;
 }
 
 export const listCompanies = (userId: string) =>
   getDb().select().from(companies).where(eq(companies.userId, userId)).orderBy(asc(companies.name)).all().map(parse);
 
 export const listDatasets = (companyId: string) =>
-  getDb().select().from(datasets).where(eq(datasets.companyId, companyId)).orderBy(desc(datasets.createdAt)).all();
+  getDb().select().from(datasets).where(eq(datasets.companyId, companyId)).orderBy(desc(datasets.createdAt)).all().map(withoutExpiredRows);
 
 export function scheduleFor(headcount: number): Pick<Settings, "firstReportDate" | "frequencyYears"> {
   const scope = reportingScope(headcount);

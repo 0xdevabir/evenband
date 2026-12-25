@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { RowsDeleted } from "@/components/rows-deleted";
 import { CompanyShell } from "@/components/shell";
 import { EIGE_URL } from "@/rules/criteria";
 import { datasetJobs, fileCategories } from "@/server/analysis";
@@ -10,6 +11,7 @@ export const metadata: Metadata = { title: "Group jobs" };
 export default async function JobsPage({ params }: PageProps<"/c/[companyId]/d/[datasetId]/jobs">) {
   const { companyId, datasetId } = await params;
   const { company, dataset } = await requireDataset(companyId, datasetId);
+  if (dataset.rowsDeletedAt) return <RowsDeleted company={company} dataset={dataset} current="group" title="Group jobs" />;
   const { criteriaWeights, weightsReason, bandWidth } = company.settings;
   return (
     <CompanyShell company={company} dataset={dataset} current="group">

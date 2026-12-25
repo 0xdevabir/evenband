@@ -129,7 +129,7 @@ One feature = one commit and push, with its tests. Typecheck, lint and tests pas
 - [x] **F11 Fix simulator.** `simulate`, floor and individual modes, lowest-floor search, cost, company effect, saved scenarios. *Done when:* the S10 table passes and dragging the floor stays smooth with 500 people.
 - [x] **F12 Report and export.** Snapshots, Full and Worker versions, checklist, A4 print styles, CSV with escaping, submission date. *Done when:* snapshots do not change after later edits, contain no worker codes, and the Worker version has no averages or headcounts.
 - [x] **F13 Information requests.** Log, due dates, letter, yearly notice, small-group handling. *Done when:* letters for all three rules match PRD 2.10 and overdue states are right.
-- [ ] **F14 Settings, retention and deletion.** Rule settings with labels, country notes, loose-value warnings, retention purge, deletes, log, `/security`. *Done when:* tests show rows gone after each delete and after expiry, and snapshots survive a rows-only delete.
+- [x] **F14 Settings, retention and deletion.** Rule settings with labels, country notes, loose-value warnings, retention purge, deletes, log, `/security`. *Done when:* tests show rows gone after each delete and after expiry, and snapshots survive a rows-only delete.
 - [ ] **F15 Landing, scope check, method page, finish.** `/`, `/check`, `/method`, mobile and keyboard pass, Playwright run from demo to printed report, final README. *Done when:* the end-to-end test passes against a production build on 3101.
 
 If time runs short, cut in this order: scenario comparison, individual raise mode, error-list CSV, the yearly notice. Do not cut engine tests, deletion, ownership checks or small-group handling.
@@ -161,3 +161,7 @@ Made while building. Newest last.
 - F12: the report shows the band picture as a scale of percentages, with no pay points, because a saved report holds no single person's pay.
 - F13: a file that covers less than a year gives "Gross pay in the reference period" in the letter, not "annual pay". The page tells the user that Article 7 speaks of annual pay.
 - F13: a due date is worked out once, when the request is logged. Changing the reply time later applies to new requests only.
+- **F14: `/account` was added** for deleting the account, and because the plan had no route for it.
+- **F14: deleting only the pay rows keeps the information request log.** The requests lose their link to the worker and keep their dates, so there is still proof that a request was answered. Deleting the whole file deletes them.
+- **F14: a threshold, remedy time or reply time that differs from the Directive is no longer labelled "Directive value"** on screen, in the report or in the CSV. It says "Looser" or "Stricter than the Directive".
+- **F14: a shorter storage time is refused when it would delete rows at once.** The person deletes those rows first, on purpose.

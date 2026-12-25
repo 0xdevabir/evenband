@@ -17,16 +17,17 @@ export interface Step {
 
 export function workflowSteps(company: Company, dataset: Dataset | null): Step[] {
   const root = `/c/${company.id}`;
+  const gone = Boolean(dataset?.rowsDeletedAt);
   const page = (name: string) => (dataset ? `${root}/d/${dataset.id}/${name}` : null);
   const unscored = dataset ? unscoredJobs(company, dataset) : 0;
-  const standings = dataset && unscored === 0 ? flagRows(company, dataset).flatMap((r) => r.standing ?? []) : [];
+  const standings = dataset && !gone && unscored === 0 ? flagRows(company, dataset).flatMap((r) => r.standing ?? []) : [];
   const flags = { total: standings.length, settled: standings.filter((s) => s.settled).length };
   const reports = dataset ? listSnapshots(company.id).filter((s) => s.datasetId === dataset.id) : [];
   return [
     {
       key: "import",
       label: "Import",
-      state: dataset ? plural(dataset.rowsTotal, "worker") : "No file yet",
+      state: !dataset ? "No file yet" : gone ? "Pay rows deleted" : plural(dataset.rowsTotal, "worker"),
       done: Boolean(dataset),
       href: `${root}/import`,
     },
@@ -40,15 +41,15 @@ export function workflowSteps(company: Company, dataset: Dataset | null): Step[]
     {
       key: "measures",
       label: "Measures",
-      state: !dataset ? "Needs a file" : unscored ? "Six of seven ready" : "All seven ready",
-      done: Boolean(dataset) && unscored === 0,
+      state: !dataset ? "Needs a file" : gone ? "Pay rows deleted" : unscored ? "Six of seven ready" : "All seven ready",
+      done: Boolean(dataset) && !gone && unscored === 0,
       href: page("measures"),
     },
     {
       key: "flags",
       label: "Flags",
-      state: !dataset ? "Needs a file" : unscored ? "Waits for grouping" : flags.total === 0 ? "None flagged" : `${flags.settled} of ${flags.total} settled`,
-      done: Boolean(dataset) && unscored === 0 && flags.settled === flags.total,
+      state: !dataset ? "Needs a file" : gone ? "Pay rows deleted" : unscored ? "Waits for grouping" : flags.total === 0 ? "None flagged" : `${flags.settled} of ${flags.total} settled`,
+      done: Boolean(dataset) && !gone && unscored === 0 && flags.settled === flags.total,
       href: page("flags"),
     },
     {

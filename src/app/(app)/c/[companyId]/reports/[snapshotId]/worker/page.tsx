@@ -28,7 +28,7 @@ export default async function WorkerPage({ params }: PageProps<"/c/[companyId]/r
           <p>{RULE_NOT_CHOSEN_TEXT}</p>
           <p>This concerns {v.categories.join(", ")}, where so few women or men work that a figure could show what one person earns.</p>
           <p>A saved report keeps the settings it was saved with. After choosing the rule, save a new report.</p>
-          <p>{back}</p>
+          <p className="flex flex-wrap gap-3"><Link className="btn btn-main" href={`/c/${company.id}/settings#small-groups`}>Choose the rule</Link>{back}</p>
         </div>
       </CompanyShell>
     );

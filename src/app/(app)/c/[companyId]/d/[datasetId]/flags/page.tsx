@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BandStrip, StripLegend } from "@/components/band-strip";
 import { formatDate, plural } from "@/components/format";
+import { RowsDeleted } from "@/components/rows-deleted";
 import { CompanyShell } from "@/components/shell";
 import { disclosure, otherGenderCount } from "@/engine/privacy";
 import { money, NOT_CALCULABLE, presentGap } from "@/report/present";
@@ -18,6 +19,7 @@ const PART = { base: "basic pay", variable: "variable pay" } as const;
 export default async function FlagsPage({ params }: PageProps<"/c/[companyId]/d/[datasetId]/flags">) {
   const { companyId, datasetId } = await params;
   const { company, dataset } = await requireDataset(companyId, datasetId);
+  if (dataset.rowsDeletedAt) return <RowsDeleted company={company} dataset={dataset} current="flags" title="Categories to check" />;
   const { settings } = company;
   const threshold = percentFromBps(settings.flagThresholdBps);
   const waiting = unscoredJobs(company, dataset);
@@ -86,7 +88,7 @@ export default async function FlagsPage({ params }: PageProps<"/c/[companyId]/d/
                     }).join(" and ")}.
                   </p>
                 )}
-                {rule !== "show" && <p className="note"><strong>Small group.</strong> {SMALL_GROUP_TEXT[rule]}</p>}
+                {rule !== "show" && <p className="note"><strong>Small group.</strong> {SMALL_GROUP_TEXT[rule]}{rule === "blocked" && <> <Link href={`/c/${company.id}/settings#small-groups`}>Choose the rule</Link></>}</p>}
                 {m.nOther > 0 && <p className="note">Not drawn: {otherGenderCount(m.nOther, settings.minGroupSize)} of workers recorded with another gender or none.</p>}
               </div>
             </section>
