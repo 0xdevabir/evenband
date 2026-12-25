@@ -18,7 +18,7 @@ export function CompanyShell({
   const root = `/c/${company.id}`;
   const links = [{ key: "overview", label: "Overview", href: root }] as const;
   return (
-    <div className="mx-auto w-full max-w-[82rem] px-4 sm:px-6 lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-12">
+    <div className="mx-auto w-full max-w-[82rem] px-4 sm:px-6 print:px-0 lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-12">
       <div className="no-print border-rule pt-5 max-lg:border-b max-lg:pb-3 lg:border-r lg:pb-12 lg:pt-10">
         <p className="head text-[1.05rem] leading-snug">
           <Link href={root} className="text-ink no-underline hover:underline">{company.name}</Link>

@@ -3,6 +3,7 @@ import { plural } from "@/components/format";
 import { unscoredJobs } from "./analysis";
 import type { Company, Dataset } from "./companies";
 import { flagRows } from "./flags";
+import { listSnapshots } from "./reports";
 
 export type StepKey = "import" | "group" | "measures" | "flags" | "report";
 export interface Step {
@@ -20,6 +21,7 @@ export function workflowSteps(company: Company, dataset: Dataset | null): Step[]
   const unscored = dataset ? unscoredJobs(company, dataset) : 0;
   const standings = dataset && unscored === 0 ? flagRows(company, dataset).flatMap((r) => r.standing ?? []) : [];
   const flags = { total: standings.length, settled: standings.filter((s) => s.settled).length };
+  const reports = dataset ? listSnapshots(company.id).filter((s) => s.datasetId === dataset.id) : [];
   return [
     {
       key: "import",
@@ -48,6 +50,13 @@ export function workflowSteps(company: Company, dataset: Dataset | null): Step[]
       state: !dataset ? "Needs a file" : unscored ? "Waits for grouping" : flags.total === 0 ? "None flagged" : `${flags.settled} of ${flags.total} settled`,
       done: Boolean(dataset) && unscored === 0 && flags.settled === flags.total,
       href: page("flags"),
+    },
+    {
+      key: "report",
+      label: "Report",
+      state: !dataset ? "Needs a file" : reports.some((r) => r.submittedOn) ? "Submitted" : reports.length ? `${reports.length} saved` : "Not saved yet",
+      done: reports.length > 0,
+      href: page("report"),
     },
   ];
 }

@@ -100,9 +100,25 @@
   .measure { max-width: 68ch; }
 }
 
+/* A printed document. On screen it is a sheet of paper on the page. */
+@layer components {
+  .sheet { max-width: 56rem; background: var(--color-surface); border: 1px solid var(--color-rule); padding: clamp(1.25rem, 4vw, 3.25rem); }
+}
+
+@page { size: A4; margin: 16mm 15mm 18mm; }
+
 @media print {
-  html { background: #fff; }
+  html, body { background: #fff; }
+  html { font-size: 10.5pt; }
   .no-print { display: none !important; }
+  main { padding: 0 !important; }
+  .sheet { max-width: none; border: 0; padding: 0; }
+  .scroll-x { overflow: visible; }
+  .sheet .measure { max-width: none; }
+  h1, h2, h3 { break-after: avoid; }
+  tr, .keep { break-inside: avoid; }
+  thead { display: table-header-group; }
+  .print-exact, .print-exact * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }
 
 @layer utilities {

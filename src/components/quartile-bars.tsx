@@ -1,7 +1,6 @@
 import type { QuartileBand } from "@/engine/quartiles";
 import { people } from "@/report/present";
-
-const NAMES = ["Lowest paid quarter", "Lower middle quarter", "Upper middle quarter", "Highest paid quarter"];
+import { QUARTER_NAMES } from "@/rules/method";
 
 /** Women and men in each pay quarter. Highest at the top. The numbers beside each bar are the table view. */
 export function QuartileBars({ bands }: { bands: QuartileBand[] }) {
@@ -11,7 +10,7 @@ export function QuartileBars({ bands }: { bands: QuartileBand[] }) {
       <dl className="space-y-3">
         {[...bands].reverse().map((b) => (
           <div key={b.band} className="grid items-center gap-x-5 gap-y-1 sm:grid-cols-[10.5rem_1fr]">
-            <dt>{NAMES[b.band - 1]}</dt>
+            <dt>{QUARTER_NAMES[b.band - 1]}</dt>
             <dd>
               <span className="num flex justify-between text-table">
                 <span><strong>{(b.womenShare * 100).toFixed(2)}%</strong> women <span className="text-muted">({people(b.women)})</span></span>
