@@ -89,3 +89,20 @@ export function analyse(workers: DatasetWorker[], settings: Settings): Analysis 
 
 /** One read per request, however many components ask. */
 export const datasetAnalysis = cache((company: Company, dataset: Dataset) => analyse(datasetWorkers(company, dataset), company.settings));
+
+/** Categories that came with the file, with the job titles in each. No pay and no gender split. */
+export function fileCategories(datasetId: string): { key: string; titles: string[] }[] {
+  const rows = getDb()
+    .selectDistinct({ key: schema.workers.categoryOverride, title: schema.jobs.title })
+    .from(schema.workers)
+    .innerJoin(schema.jobs, eq(schema.jobs.id, schema.workers.jobId))
+    .where(eq(schema.workers.datasetId, datasetId))
+    .orderBy(asc(schema.jobs.title))
+    .all();
+  const keys = [...new Set(rows.map((r) => r.key ?? ""))].sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
+  return keys.map((key) => ({ key, titles: rows.filter((r) => (r.key ?? "") === key).map((r) => r.title) }));
+}
+
+/** Jobs that still have no band. Always 0 when the categories came with the file. */
+export const unscoredJobs = (company: Company, dataset: Dataset) =>
+  dataset.categorySource === "file" ? 0 : datasetJobs(dataset.id).filter((j) => jobBand(j, company.settings).band === null).length;

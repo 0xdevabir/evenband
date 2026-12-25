@@ -51,3 +51,10 @@ export function createCompany(userId: string, input: z.infer<typeof companyInput
   audit(row.id, userId, "company_created", "Company created");
   return parse(row);
 }
+
+/** Merges a change into the stored settings. The whole object is checked again before it is written. */
+export function saveSettings(company: Company, change: Partial<Settings>): Settings {
+  const settings = settingsSchema.parse({ ...company.settings, ...change });
+  getDb().update(companies).set({ settings }).where(eq(companies.id, company.id)).run();
+  return settings;
+}

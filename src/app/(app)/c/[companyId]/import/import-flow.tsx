@@ -211,7 +211,7 @@ function MapAndCheck({
         setProblem(body.error ?? "The import did not work. Try again.");
         return setSending(false);
       }
-      router.push(`/c/${companyId}`);
+      router.push(`/c/${companyId}/d/${body.datasetId}/jobs`);
     } catch {
       setProblem("The server could not be reached. Nothing was saved. Try again.");
       setSending(false);
