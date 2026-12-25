@@ -136,7 +136,6 @@ export const scenarios = sqliteTable(
     categoryKey: text("category_key").notNull(),
     name: text("name").notNull(),
     params: text("params", { mode: "json" }).$type<unknown>().notNull(),
-    result: text("result", { mode: "json" }).$type<unknown>().notNull(),
     createdAt: createdAt(),
   },
   (t) => [index("scenarios_category").on(t.datasetId, t.categoryKey)],

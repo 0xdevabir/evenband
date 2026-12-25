@@ -1,6 +1,7 @@
 import type { Settings } from "../rules/settings.ts";
-import { TICKS_PER_UNIT } from "./money.ts";
-import type { Mean, Ratio } from "./types.ts";
+import { gapInWords, reachesThreshold } from "./flags.ts";
+import { meanToNumber, TICKS_PER_UNIT } from "./money.ts";
+import type { Gap, Mean, Ratio } from "./types.ts";
 
 /** The pay range around the men's average that is not flagged. The edges themselves are flagged. In ticks. */
 export interface StripBand {
@@ -26,6 +27,29 @@ export function outsideBand(women: Mean, band: StripBand): boolean {
 
 /** For drawing only. */
 export const ratioToPay = (r: Ratio) => Number(r.num) / Number(r.den) / TICKS_PER_UNIT;
+
+export interface StripAverages {
+  men: number;
+  women: number;
+  low: number;
+  high: number | null;
+  label: string;
+  flagged: boolean;
+}
+
+/** The averages, band and label to draw for a gap, in currency units. Null when there is nothing to compare. */
+export function stripAverages(gap: Gap, settings: Pick<Settings, "flagThresholdBps" | "flagDirection">): StripAverages | null {
+  if (!gap.ok) return null;
+  const band = stripBand(gap.men, settings);
+  return {
+    men: meanToNumber(gap.men) / TICKS_PER_UNIT,
+    women: meanToNumber(gap.women) / TICKS_PER_UNIT,
+    low: ratioToPay(band.low),
+    high: band.high && ratioToPay(band.high),
+    label: gapInWords(gap.gap, settings.flagThresholdBps, "").replace(/^paid /, "").trim(),
+    flagged: reachesThreshold(gap, settings),
+  };
+}
 
 export interface Scale {
   min: number;

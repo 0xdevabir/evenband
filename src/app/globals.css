@@ -91,7 +91,7 @@
   .ledger th:last-child, .ledger td:last-child { padding-right: 0; }
   .ledger thead th { font-weight: 600; color: var(--color-muted); border-bottom-color: var(--color-ink); vertical-align: bottom; }
   .ledger .r { text-align: right; }
-  .scroll-x { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .scroll-x { position: relative; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 
   .note { border-left: 3px solid var(--color-edge); padding: 0.15rem 0 0.15rem 0.9rem; }
   .note-flag { border-left-color: var(--color-flag); }

@@ -5,6 +5,7 @@ import type { z } from "zod";
 import { invalid, type FormState } from "@/server/forms";
 import { requireDataset } from "@/server/guard";
 import { reasonInput, remediedInput, remedyInput, reopenRemedy, saveReason, saveRemedied, saveRemedy } from "@/server/reviews";
+import { deleteScenario, saveScenario, scenarioInput } from "@/server/scenarios";
 import type { Company, Dataset } from "@/server/companies";
 
 const field = (data: FormData, name: string) => String(data.get(name) ?? "");
@@ -47,4 +48,30 @@ export async function reopenAction(ids: Ids): Promise<FormState> {
   if (!reopenRemedy(company, dataset, user.id, ids.key)) return { error: "Nothing to open again." };
   revalidatePath(`/c/${company.id}`, "layout");
   return { ok: "Open again." };
+}
+
+export async function saveScenarioAction(ids: Ids, _: FormState, data: FormData): Promise<FormState> {
+  const { user, company, dataset } = await requireDataset(ids.companyId, ids.datasetId);
+  let input: unknown = null;
+  try {
+    input = { name: field(data, "name"), ...(JSON.parse(field(data, "params")) as object) };
+  } catch {
+    // Not JSON: the check below refuses it.
+  }
+  const parsed = scenarioInput.safeParse(input);
+  if (!parsed.success) {
+    const plan = parsed.error.issues.find((i) => i.path[0] === "plan");
+    return plan ? { error: plan.message } : invalid(parsed.error);
+  }
+  const error = saveScenario(company, dataset, user.id, ids.key, parsed.data);
+  if (error) return { error };
+  revalidatePath(`/c/${company.id}`, "layout");
+  return { ok: `Saved "${parsed.data.name}".` };
+}
+
+export async function deleteScenarioAction(ids: Ids, id: string): Promise<FormState> {
+  const { user, company, dataset } = await requireDataset(ids.companyId, ids.datasetId);
+  if (!deleteScenario(company, dataset, user.id, ids.key, id)) return { error: "Already deleted." };
+  revalidatePath(`/c/${company.id}`, "layout");
+  return { ok: "Deleted." };
 }

@@ -6,6 +6,7 @@ import { formatDate, plural } from "@/components/format";
 import { CompanyShell } from "@/components/shell";
 import { breakdown, type Breakdown, type BreakdownBy } from "@/engine/breakdown";
 import { localToday } from "@/engine/dates";
+import { companyAverages } from "@/engine/simulate";
 import { displayGap } from "@/engine/flags";
 import { TICKS_PER_UNIT } from "@/engine/money";
 import { money, NOT_CALCULABLE, presentGap } from "@/report/present";
@@ -13,9 +14,11 @@ import { percentFromBps } from "@/rules/describe";
 import { JOINT_ASSESSMENT_POINTS } from "@/rules/directive";
 import { REPS_DISAGREE } from "@/rules/factors";
 import { NO_COMPARISON, STATUS_TEXT } from "@/rules/flag-text";
-import { categoryLabel, unscoredJobs, type PaidDatasetWorker } from "@/server/analysis";
+import { categoryLabel, datasetAnalysis, unscoredJobs, type PaidDatasetWorker } from "@/server/analysis";
 import { flagRows, stripData } from "@/server/flags";
+import { listScenarios } from "@/server/scenarios";
 import { requireDataset } from "@/server/guard";
+import { Simulator } from "./simulator";
 import { ReasonForm, RemediedForm, RemedyForm, ReopenForm, type ReviewValues } from "./review-forms";
 
 export const metadata: Metadata = { title: "Category" };
@@ -100,6 +103,22 @@ export default async function CategoryPage({ params }: PageProps<"/c/[companyId]
             </p>
             {standing.repsDisagree && <p className="measure note note-flag mb-5">{REPS_DISAGREE}</p>}
             <ReasonForm ids={ids} values={values} today={today} />
+          </section>
+
+          <section className="mt-12 border-t border-ink pt-6" id="simulator">
+            <h2>Try a raise</h2>
+            <p className="measure mb-5 mt-1.5 text-muted">
+              See what a raise does to the gap and what it costs. A floor applies to women and men alike. Nothing here changes your data.
+            </p>
+            <Simulator
+              ids={ids} label={label} currency={dataset.currency} scenarios={listScenarios(company, dataset, key)}
+              company={companyAverages(datasetAnalysis(company, dataset).paid)}
+              settings={{ flagThresholdBps: settings.flagThresholdBps, flagBasis: settings.flagBasis, flagDirection: settings.flagDirection }}
+              people={row.workers.map((w) => ({
+                id: w.id, sex: w.sex, code: w.code, job: w.jobTitle, baseTicks: w.baseTicks, varTicks: w.varTicks, totalTicks: w.totalTicks,
+                hoursHundredths: w.hoursHundredths, yearlyHoursHundredths: w.yearlyHoursHundredths,
+              }))}
+            />
           </section>
 
           <section className="mt-12 border-t border-ink pt-6">

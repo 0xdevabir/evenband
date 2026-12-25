@@ -1,4 +1,4 @@
-import type { Gap, Mean, PaidWorker } from "./types.ts";
+import type { Gap, Mean, PaidWorker, Sex } from "./types.ts";
 
 export type Pick = (worker: PaidWorker) => number;
 
@@ -33,7 +33,7 @@ export function gapBetween(men: Mean, women: Mean, nMen = men.n, nWomen = women.
   };
 }
 
-export function bySex(workers: PaidWorker[]) {
+export function bySex<T extends { sex: Sex }>(workers: T[]) {
   return { men: workers.filter((w) => w.sex === "M"), women: workers.filter((w) => w.sex === "F") };
 }
 

@@ -5,8 +5,8 @@ import { getDb, schema } from "@/db/client";
 import { localToday } from "@/engine/dates";
 import { flagStanding, gapInWords, type FlagStanding, type ReviewState } from "@/engine/flags";
 import type { Gap } from "@/engine/types";
-import { ratioToPay, stripBand } from "@/engine/strip";
-import { meanToNumber, TICKS_PER_UNIT } from "@/engine/money";
+import { stripAverages } from "@/engine/strip";
+import { TICKS_PER_UNIT } from "@/engine/money";
 import type { Settings } from "@/rules/settings";
 import type { StripData } from "@/components/band-strip";
 import { datasetAnalysis, unscoredJobs, type CategoryResult } from "./analysis";
@@ -83,19 +83,11 @@ export function stripData(row: CategoryResult, label: string, currency: string, 
     w.sex === "X" ? [] : [{ code: w.code, job: w.jobTitle, sex: w.sex, total: w.totalTicks / TICKS_PER_UNIT, basic: w.baseTicks / TICKS_PER_UNIT, variable: w.varTicks / TICKS_PER_UNIT }],
   );
   if (!total.ok) return { people, averages: null, currency, summary: `${label}: ${row.measure.nWomen} women and ${row.measure.nMen} men by hourly pay. No averages to compare.` };
-  const band = stripBand(total.men, settings);
   const words = gapInWords(total.gap, settings.flagThresholdBps);
   return {
     people,
     currency,
     summary: `${label}: ${row.measure.nWomen} women and ${row.measure.nMen} men by hourly pay. Women are ${words}. ${row.flag.flagged ? "Flagged" : "Not flagged"}. The same figures are in the table.`,
-    averages: {
-      men: meanToNumber(total.men) / TICKS_PER_UNIT,
-      women: meanToNumber(total.women) / TICKS_PER_UNIT,
-      low: ratioToPay(band.low),
-      high: band.high && ratioToPay(band.high),
-      label: gapInWords(total.gap, settings.flagThresholdBps, "").replace(/^paid /, "").trim(),
-      flagged: row.flag.reached.total,
-    },
+    averages: stripAverages(total, settings),
   };
 }
