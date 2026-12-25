@@ -128,7 +128,7 @@ One feature = one commit and push, with its tests. Typecheck, lint and tests pas
 - [x] **F10 Reasons and remedy.** `breakdown`, factors, reason, representatives' view, remedy date, six-month date, joint assessment checklist. *Done when:* each status in PRD 2.6 can be reached and is tested.
 - [x] **F11 Fix simulator.** `simulate`, floor and individual modes, lowest-floor search, cost, company effect, saved scenarios. *Done when:* the S10 table passes and dragging the floor stays smooth with 500 people.
 - [x] **F12 Report and export.** Snapshots, Full and Worker versions, checklist, A4 print styles, CSV with escaping, submission date. *Done when:* snapshots do not change after later edits, contain no worker codes, and the Worker version has no averages or headcounts.
-- [ ] **F13 Information requests.** Log, due dates, letter, yearly notice, small-group handling. *Done when:* letters for all three rules match PRD 2.10 and overdue states are right.
+- [x] **F13 Information requests.** Log, due dates, letter, yearly notice, small-group handling. *Done when:* letters for all three rules match PRD 2.10 and overdue states are right.
 - [ ] **F14 Settings, retention and deletion.** Rule settings with labels, country notes, loose-value warnings, retention purge, deletes, log, `/security`. *Done when:* tests show rows gone after each delete and after expiry, and snapshots survive a rows-only delete.
 - [ ] **F15 Landing, scope check, method page, finish.** `/`, `/check`, `/method`, mobile and keyboard pass, Playwright run from demo to printed report, final README. *Done when:* the end-to-end test passes against a production build on 3101.
 
@@ -159,3 +159,5 @@ Made while building. Newest last.
 - F12: when a category has exactly one woman or one man, the saved report leaves out that category's averages and the company averages, and keeps the gap percentages. Otherwise one person's pay could be read or worked back from the report. The report also refuses to save while a reason or remedy contains a worker code.
 - F12: the worker version uses the small-group rule stored in the saved report, so choosing the rule later needs a new report. A saved report never changes.
 - F12: the report shows the band picture as a scale of percentages, with no pay points, because a saved report holds no single person's pay.
+- F13: a file that covers less than a year gives "Gross pay in the reference period" in the letter, not "annual pay". The page tells the user that Article 7 speaks of annual pay.
+- F13: a due date is worked out once, when the request is logged. Changing the reply time later applies to new requests only.

@@ -1,17 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { formatDate } from "@/components/format";
+import { formatDate, plural } from "@/components/format";
 import { CountryNoteBlock, ReportingLine } from "@/components/scope-notes";
 import { CompanyShell } from "@/components/shell";
 import { countryName } from "@/rules/countries";
 import { listDatasets } from "@/server/companies";
 import { requireCompany } from "@/server/guard";
+import { openRequests } from "@/server/requests";
 
 export const metadata: Metadata = { title: "Overview" };
 
 export default async function Dashboard({ params }: PageProps<"/c/[companyId]">) {
   const { company } = await requireCompany((await params).companyId);
   const datasets = listDatasets(company.id);
+  const requests = openRequests(company);
   return (
     <CompanyShell company={company} dataset={datasets[0] ?? null} current="overview">
       <h1>{company.name}</h1>
@@ -40,6 +42,13 @@ export default async function Dashboard({ params }: PageProps<"/c/[companyId]">)
             </table>
           </div>
         )}
+      </section>
+      <section className="measure mt-10">
+        <h2>Information requests</h2>
+        <p className="mt-3">
+          {requests.open === 0 ? "No request is waiting for a reply." : `${plural(requests.open, "request")} waiting for a reply${requests.overdue ? `, ${requests.overdue} overdue` : ""}.`}{" "}
+          <Link href={`/c/${company.id}/requests`}>Open the log</Link>
+        </p>
       </section>
       <section className="measure mt-10">
         <h2>When a report may be due</h2>

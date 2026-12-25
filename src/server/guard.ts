@@ -2,6 +2,7 @@ import "server-only";
 import { notFound } from "next/navigation";
 import { ownedCompany, ownedDataset, type Company, type Dataset } from "./companies";
 import { ownedSnapshot, type Snapshot } from "./reports";
+import { ownedRequest, type RequestRow } from "./requests";
 import { requireUser } from "./session";
 import type { User } from "./auth";
 
@@ -28,4 +29,13 @@ export async function requireSnapshot(
   const { user, company } = await requireCompany(companyId);
   const snapshot = ownedSnapshot(company, snapshotId);
   return snapshot ? { user, company, snapshot } : notFound();
+}
+
+export async function requireRequest(
+  companyId: string,
+  requestId: string,
+): Promise<{ user: User; company: Company; request: RequestRow }> {
+  const { user, company } = await requireCompany(companyId);
+  const request = ownedRequest(company, requestId);
+  return request ? { user, company, request } : notFound();
 }

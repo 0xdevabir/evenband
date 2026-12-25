@@ -16,7 +16,10 @@ export function CompanyShell({
   children: ReactNode;
 }) {
   const root = `/c/${company.id}`;
-  const links = [{ key: "overview", label: "Overview", href: root }] as const;
+  const links = [
+    { key: "overview", label: "Overview", href: root },
+    { key: "requests", label: "Information requests", href: `${root}/requests` },
+  ] as const;
   return (
     <div className="mx-auto w-full max-w-[82rem] px-4 sm:px-6 print:px-0 lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-12">
       <div className="no-print border-rule pt-5 max-lg:border-b max-lg:pb-3 lg:border-r lg:pb-12 lg:pt-10">
