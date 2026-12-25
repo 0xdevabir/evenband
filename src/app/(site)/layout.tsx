@@ -6,7 +6,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   return (
     <>
       <TopBar user={await currentUser()} />
-      <main id="main" className="mx-auto w-full max-w-[82rem] px-4 py-10 sm:px-6 sm:py-14">{children}</main>
+      <main id="main">{children}</main>
       <SiteFooter />
     </>
   );

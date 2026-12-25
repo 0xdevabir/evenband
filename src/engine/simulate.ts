@@ -83,10 +83,10 @@ export function simulate(category: SimWorker[], company: CompanyAverages, plan: 
   };
 }
 
-/** Lowest and highest floor worth trying, in cents: the range of basic hourly pay in the category. */
+/** Lowest and highest floor worth trying, in cents: the range of basic hourly pay in the category. The lowest raises nobody. */
 export function floorRange(category: SimWorker[]): { min: number; max: number } {
-  const cents = category.map((w) => Math.ceil(w.baseTicks / TICKS_PER_CENT));
-  return { min: cents.reduce((a, b) => Math.min(a, b), Infinity), max: cents.reduce((a, b) => Math.max(a, b), 0) };
+  const pays = category.map((w) => w.baseTicks / TICKS_PER_CENT);
+  return { min: Math.floor(pays.reduce((a, b) => Math.min(a, b), Infinity)), max: Math.ceil(pays.reduce((a, b) => Math.max(a, b), 0)) };
 }
 
 /**

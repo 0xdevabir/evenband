@@ -14,7 +14,7 @@ const Topic = ({ title, children }: { title: string; children: ReactNode }) => (
 
 export default function Security() {
   return (
-    <>
+    <div className="page py-10 sm:py-14">
       <h1>What happens to your payroll data</h1>
       <p className="measure mt-4 text-lg">
         Payroll data is sensitive, so this page says what EvenBand does with it and what it does not do. The code is public, so you can check each point.
@@ -79,6 +79,6 @@ export default function Security() {
         </Topic>
       </div>
       <p className="mt-4">See also <Link href="/method">how every figure is worked out</Link>.</p>
-    </>
+    </div>
   );
 }
