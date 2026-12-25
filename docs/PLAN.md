@@ -124,7 +124,7 @@ One feature = one commit and push, with its tests. Typecheck, lint and tests pas
 - [x] **F6 Sample data and demo.** Generator, committed CSV, demo workspace, 24-hour expiry. *Done when:* the PRD section 5 properties test passes and an expired demo is purged.
 - [x] **F7 Job grouping.** Scoring screen with level descriptions, weights, band preview, "near the line", overrides, file categories. *Done when:* changing a level updates bands and measure (g); no pay is shown here.
 - [x] **F8 Measures screen.** Seven measures, formula panels with real numbers, quartile bars, not-calculable states, excluded workers. *Done when:* Fixture A imported through the interface shows the PRD numbers.
-- [ ] **F9 Flag board.** Band strips, table view, statuses, Watch notes, single-sex and small-group notices. *Done when:* picture, table and engine agree for 5%, 4.9995% and -5%.
+- [x] **F9 Flag board.** Band strips, table view, statuses, Watch notes, single-sex and small-group notices. *Done when:* picture, table and engine agree for 5%, 4.9995% and -5%.
 - [ ] **F10 Reasons and remedy.** `breakdown`, factors, reason, representatives' view, remedy date, six-month date, joint assessment checklist. *Done when:* each status in PRD 2.6 can be reached and is tested.
 - [ ] **F11 Fix simulator.** `simulate`, floor and individual modes, lowest-floor search, cost, company effect, saved scenarios. *Done when:* the S10 table passes and dragging the floor stays smooth with 500 people.
 - [ ] **F12 Report and export.** Snapshots, Full and Worker versions, checklist, A4 print styles, CSV with escaping, submission date. *Done when:* snapshots do not change after later edits, contain no worker codes, and the Worker version has no averages or headcounts.
@@ -154,3 +154,4 @@ Made while building. Newest last.
 - **`workers.hours_h` is not stored.** The table keeps the inputs (`weekly_hours_h`, `hours_given_h`, `unpaid_h`, `overtime_h`) and works out `H` on every read, so a settings change can never leave an old value behind.
 - **TypeScript 6 and ESLint 9.** `eslint-config-next` 16.5.3 requires TypeScript below 6.1, and `eslint-plugin-react` does not support ESLint 10.
 - **Referrer policy is `same-origin`, not `no-referrer`.** With `no-referrer` a browser sends `Origin: null` on a normal form post, and the origin check then refuses the "Open the sample company" button. Other sites still receive nothing.
+- F9: the pay axis on the band strips is logarithmic, not linear. On a linear axis the 5% band of a low-paid category is only a few pixels wide and that of a high-paid one is four times as wide. On a logarithmic axis equal distances are equal percentages, so the band has one width everywhere. The page says so under the legend.

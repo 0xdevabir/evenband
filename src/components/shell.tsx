@@ -29,21 +29,21 @@ export function CompanyShell({
             {dataset.isSample && <span className="ml-2 border border-ink px-1 text-ink">Sample data</span>}
           </p>
         )}
-        <nav aria-label="Report steps" className="max-lg:scroll-x mt-4 lg:mt-7">
+        <nav aria-label="Report steps" className="mt-4 lg:mt-7">
           <ol className="flex gap-1 lg:flex-col lg:gap-0 lg:pr-6">
             {workflowSteps(company, dataset).map((step) => {
               const active = step.key === current;
               const body = (
                 <>
                   <span className="block font-semibold">{step.label}</span>
-                  <span className={`block text-sm leading-snug ${active ? "" : "text-muted"}`}>{step.state}</span>
+                  <span className={`block text-sm leading-snug max-sm:sr-only ${active ? "" : "text-muted"}`}>{step.state}</span>
                 </>
               );
-              const box = `block h-full border-ink px-2.5 py-2 text-ink no-underline max-lg:min-w-24 max-lg:border-t-4 lg:border-l-4 lg:py-2.5 lg:pl-4 ${
+              const box = `block h-full border-ink px-2.5 py-2 text-ink no-underline max-sm:px-1 max-sm:text-center max-sm:text-sm max-lg:border-t-4 lg:border-l-4 lg:py-2.5 lg:pl-4 ${
                 active ? "bg-band" : step.done ? "border-primary!" : "border-rule!"
               }`;
               return (
-                <li key={step.key} className="max-lg:flex-1">
+                <li key={step.key} className="relative min-w-0 max-lg:flex-1">
                   {step.href ? (
                     <Link href={step.href} aria-current={active ? "page" : undefined} className={`${box} hover:bg-band`}>{body}</Link>
                   ) : (
