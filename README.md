@@ -39,3 +39,13 @@ pnpm check      # typecheck, lint and tests
 ## Pinned versions
 
 TypeScript is pinned to 6 and ESLint to 9. `eslint-config-next` 16.5 does not accept TypeScript 7, and one of the plugins it uses does not run on ESLint 10.
+
+## Set a new password for someone
+
+EvenBand sends no email. On the computer that runs it:
+
+```sh
+pnpm reset-password person@example.eu
+```
+
+It asks for the new password and signs that person out everywhere.

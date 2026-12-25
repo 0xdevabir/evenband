@@ -87,7 +87,7 @@
   .input[aria-invalid="true"] { border-color: var(--color-flag); border-width: 2px; }
 
   .ledger { width: 100%; border-collapse: collapse; font-size: var(--text-table); line-height: 1.4; }
-  .ledger th, .ledger td { padding: 0.55rem 0.9rem 0.55rem 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--color-rule); }
+  .ledger th, .ledger td { padding: 0.55rem 0.9rem 0.55rem 0; text-align: left; vertical-align: baseline; border-bottom: 1px solid var(--color-rule); }
   .ledger th:last-child, .ledger td:last-child { padding-right: 0; }
   .ledger thead th { font-weight: 600; color: var(--color-muted); border-bottom-color: var(--color-ink); vertical-align: bottom; }
   .ledger .r { text-align: right; }
